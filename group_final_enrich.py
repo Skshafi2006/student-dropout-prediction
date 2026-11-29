@@ -88,8 +88,8 @@ def enrich_group_final(chapters, refs):
         "Furthermore, calibrated probability separation measured across Precision-Recall and ROC curves verifies that Random Forest improves true at-risk precision cleanly (+3.01 percentage points over Logistic Regression) while sustaining robust 87.50 percent recall—delivering reliable institutional triage precision."
     )
     ch4["sections"][2]["table"] = {
-        "num": "4.3",
-        "caption": "Table 4.3 Verified Model Benchmark & Gini Feature Importance Summary",
+        "num": "4.1",
+        "caption": "Table 4.1 Verified Model Benchmark & Gini Feature Importance Summary",
         "headers": ["Model / Telemetry Predictor", "Accuracy / Gini Weight", "ROC-AUC / Role in Prediction"],
         "rows": [
             ["Random Forest (120 Trees, depth 8)", "89.87% Acc (87.50% P / R / F1)", "0.9677 ROC-AUC — Production Primary Classifier"],

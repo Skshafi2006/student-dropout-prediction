@@ -463,11 +463,11 @@ def get_chapters():
                 "id": "4.4",
                 "title": "4.4 Comparison with Previous Researches",
                 "paragraphs": [
-                    "Table 4.1 positions our complete architecture directly against representative published academic student retention frameworks, contrasting preprocessing automation, explainability, workflow lifecycle tracking, and privacy controls."
+                    "Table 4.2 positions our complete architecture directly against representative published academic student retention frameworks, contrasting preprocessing automation, explainability, workflow lifecycle tracking, and privacy controls."
                 ],
                 "table": {
-                    "num": "4.1",
-                    "caption": "Table 4.1 Summary of Comparison with Previous Educational Data Mining Researches",
+                    "num": "4.2",
+                    "caption": "Table 4.2 Summary of Comparison with Previous Educational Data Mining Researches",
                     "headers": ["Comparison Dimension", "Conventional Classification Papers (e.g., Cortez / UCI)", "Proposed AI Dropout Platform", "Standalone Statistical Surveys (Tinto / Bean Models)"],
                     "rows": [
                         ["Data Ingestion & Normalization", "Manual pre-cleaned CSV scripts", "Built-in CSV header alias mapper + coercion", "Static questionnaire spreadsheets"],
@@ -482,11 +482,11 @@ def get_chapters():
                 "id": "4.5",
                 "title": "4.5 Comparison with Commercial Campus ERP & Advising Systems",
                 "paragraphs": [
-                    "Compared against commercial campus advising clouds (such as Salesforce Education Cloud or EAB Navigate) and university ERP modules, our open-source Python platform delivers zero-license local ownership while eliminating complex external cloud dependencies, as summarized in Table 4.2."
+                    "Compared against commercial campus advising clouds (such as Salesforce Education Cloud or EAB Navigate) and university ERP modules, our open-source Python platform delivers zero-license local ownership while eliminating complex external cloud dependencies, as summarized in Table 4.3."
                 ],
                 "table": {
-                    "num": "4.2",
-                    "caption": "Table 4.2 Comparison of Proposed System and Commercial Campus ERP Platforms",
+                    "num": "4.3",
+                    "caption": "Table 4.3 Comparison of Proposed System and Commercial Campus ERP Platforms",
                     "headers": ["Platform Solution", "Active Cohort Tested", "Accuracy / ROC-AUC", "Workflow Readiness", "Licensing & Deployment"],
                     "rows": [
                         ["Proposed AI System (RF + XAI)", "115 SOEIT Students (7 branches)", "89.87% Acc / 96.77% AUC", "Instant CSV alias + 5-Stage Hub + HTTP 403 RBAC", "Zero license cost; offline Windows & macOS"],
