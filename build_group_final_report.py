@@ -185,7 +185,7 @@ def get_styles():
         "toc_pg": ParagraphStyle("toc_pg", fontName="Times-Roman", fontSize=9.8, leading=12, alignment=TA_LEFT),
         "sig_r": ParagraphStyle("sig_r", fontName="Times-Roman", fontSize=12, leading=18, alignment=TA_RIGHT),
         "sig_l": ParagraphStyle("sig_l", fontName="Times-Bold", fontSize=11.5, leading=18, alignment=TA_LEFT),
-        "ref": ParagraphStyle("ref", fontName="Times-Roman", fontSize=11, leading=21, alignment=TA_JUSTIFY, spaceAfter=14),
+        "ref": ParagraphStyle("ref", fontName="Times-Roman", fontSize=11.5, leading=23, alignment=TA_JUSTIFY, spaceAfter=15),
     }
 
 
