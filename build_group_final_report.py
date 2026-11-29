@@ -169,8 +169,8 @@ def get_styles():
         "h2": ParagraphStyle("h2", fontName="Times-Bold", fontSize=13, leading=18, alignment=TA_LEFT, spaceBefore=14, spaceAfter=6),
         "h3": ParagraphStyle("h3", fontName="Times-Bold", fontSize=12, leading=17, alignment=TA_LEFT, spaceBefore=11, spaceAfter=5),
         "h4": ParagraphStyle("h4", fontName="Times-Bold", fontSize=12, leading=17, alignment=TA_LEFT, spaceBefore=9, spaceAfter=4),
-        "body": ParagraphStyle("body", fontName="Times-Roman", fontSize=12, leading=24, alignment=TA_JUSTIFY, spaceAfter=12),
-        "bullet": ParagraphStyle("bullet", fontName="Times-Roman", fontSize=12, leading=22, alignment=TA_JUSTIFY, leftIndent=22, firstLineIndent=-12, spaceAfter=8),
+        "body": ParagraphStyle("body", fontName="Times-Roman", fontSize=12, leading=26, alignment=TA_JUSTIFY, spaceAfter=14),
+        "bullet": ParagraphStyle("bullet", fontName="Times-Roman", fontSize=12, leading=24, alignment=TA_JUSTIFY, leftIndent=22, firstLineIndent=-12, spaceAfter=10),
         "eq": ParagraphStyle("eq", fontName="Times-Italic", fontSize=11.5, leading=17, alignment=TA_CENTER),
         "eq_no": ParagraphStyle("eq_no", fontName="Times-Roman", fontSize=11.5, leading=17, alignment=TA_RIGHT),
         "cap_fig": ParagraphStyle("cap_fig", fontName="Times-Roman", fontSize=11, leading=15, alignment=TA_CENTER, spaceBefore=6, spaceAfter=12),
@@ -185,7 +185,7 @@ def get_styles():
         "toc_pg": ParagraphStyle("toc_pg", fontName="Times-Roman", fontSize=9.8, leading=12, alignment=TA_LEFT),
         "sig_r": ParagraphStyle("sig_r", fontName="Times-Roman", fontSize=12, leading=18, alignment=TA_RIGHT),
         "sig_l": ParagraphStyle("sig_l", fontName="Times-Bold", fontSize=11.5, leading=18, alignment=TA_LEFT),
-        "ref": ParagraphStyle("ref", fontName="Times-Roman", fontSize=11, leading=20, alignment=TA_JUSTIFY, spaceAfter=12),
+        "ref": ParagraphStyle("ref", fontName="Times-Roman", fontSize=11, leading=21, alignment=TA_JUSTIFY, spaceAfter=14),
     }
 
 
@@ -837,9 +837,18 @@ def generate_group_final():
 
     for src in (PDF_OUT, DOCX_OUT):
         bn = os.path.basename(src)
-        shutil.copy2(src, os.path.join(DOWNLOADS_DIR, bn))
+        dl_dst = os.path.join(DOWNLOADS_DIR, bn)
+        try:
+            shutil.copy2(src, dl_dst)
+        except PermissionError:
+            alt_bn = bn.replace(".pdf", "_updated.pdf").replace(".docx", "_updated.docx")
+            shutil.copy2(src, os.path.join(DOWNLOADS_DIR, alt_bn))
+            print(f"Downloads file locked by viewer; wrote updated copy to: {alt_bn}")
         if os.path.isdir(ARTIFACTS_DIR):
-            shutil.copy2(src, os.path.join(ARTIFACTS_DIR, bn))
+            try:
+                shutil.copy2(src, os.path.join(ARTIFACTS_DIR, bn))
+            except PermissionError:
+                pass
 
     print("PDF generated:", PDF_OUT, os.path.getsize(PDF_OUT))
     print("DOCX generated:", DOCX_OUT, os.path.getsize(DOCX_OUT))

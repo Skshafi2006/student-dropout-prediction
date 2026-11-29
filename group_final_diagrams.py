@@ -213,6 +213,82 @@ def build_fig_3_3_reason_decomp():
     im.save(p, quality=95)
     return p
 
+def build_fig_2_1_gini():
+    W, H = 1400, 640
+    im = Image.new("RGB", (W, H), "#FFFFFF")
+    d = ImageDraw.Draw(im)
+    d.text((250, 24), "Empirical Gini Feature Importances Extracted from 120-Tree Random Forest", font=fnt(FONT_SANS_BD, 24), fill="#1A202C")
+    d.line([(60, 72), (1340, 72)], fill="#CBD5E0", width=2)
+
+    items = [
+        ("Attendance Percentage", 43.79, "#2B6CB0"),
+        ("Internal Marks Average", 21.23, "#2F855A"),
+        ("Active Backlog Count", 15.89, "#B7791F"),
+        ("Engagement Score (LMS)", 11.08, "#6B46C1"),
+        ("Fee Status (Paid / Partial / Due)", 6.18, "#2C7A7B"),
+        ("Current Semester (1–8)", 1.84, "#718096")
+    ]
+    y = 115
+    bar_x0 = 430
+    max_w = 770
+    for lbl, val, col in items:
+        d.text((70, y + 14), lbl, font=fnt(FONT_SANS_BD, 19), fill="#1A202C")
+        d.rounded_rectangle([bar_x0, y + 6, bar_x0 + max_w, y + 52], radius=8, fill="#EDF2F7")
+        bw = max(24, int(max_w * (val / 50.0)))
+        d.rounded_rectangle([bar_x0, y + 6, bar_x0 + bw, y + 52], radius=8, fill=col)
+        d.text((bar_x0 + bw + 14, y + 14), f"{val:.2f}%", font=fnt(FONT_SANS_BD, 19), fill="#1A202C")
+        y += 80
+
+    p = os.path.join(OUT_DIR, "gf_fig_2_1_gini_weights.png")
+    im.save(p, quality=95)
+    return p
+
+def build_fig_4_8_benchmark():
+    W, H = 1440, 680
+    im = Image.new("RGB", (W, H), "#FFFFFF")
+    d = ImageDraw.Draw(im)
+    d.text((290, 22), "Held-Out Classification Performance: Random Forest vs. Logistic Regression", font=fnt(FONT_SANS_BD, 23), fill="#1A202C")
+    d.line([(60, 68), (1380, 68)], fill="#CBD5E0", width=2)
+
+    # Legend
+    d.rectangle([500, 88, 530, 112], fill="#2B6CB0")
+    d.text((542, 88), "Random Forest (120 Trees)", font=fnt(FONT_SANS_BD, 18), fill="#1A202C")
+    d.rectangle([850, 88, 880, 112], fill="#A0AEC0")
+    d.text((892, 88), "Logistic Regression Baseline", font=fnt(FONT_SANS_BD, 18), fill="#1A202C")
+
+    metrics = [
+        ("Accuracy", 89.87, 88.53),
+        ("Precision", 87.50, 84.49),
+        ("Recall", 87.50, 87.83),
+        ("F1-Score", 87.50, 86.13),
+        ("ROC-AUC", 96.77, 96.45)
+    ]
+    base_y = 570
+    top_y = 165
+    chart_h = base_y - top_y
+    d.line([(120, base_y), (1340, base_y)], fill="#2D3748", width=3)
+    d.line([(120, top_y), (120, base_y)], fill="#2D3748", width=3)
+
+    for pct in [60, 70, 80, 90, 100]:
+        yy = int(base_y - ((pct - 50) / 50.0) * chart_h)
+        d.line([(115, yy), (1340, yy)], fill="#E2E8F0", width=1)
+        d.text((58, yy - 10), f"{pct}%", font=fnt(FONT_SANS, 16), fill="#4A5568")
+
+    gx = 185
+    for name, rf_v, lr_v in metrics:
+        h_rf = int(((rf_v - 50) / 50.0) * chart_h)
+        h_lr = int(((lr_v - 50) / 50.0) * chart_h)
+        d.rounded_rectangle([gx, base_y - h_rf, gx + 75, base_y], radius=6, fill="#2B6CB0")
+        d.text((gx + 6, base_y - h_rf - 26), f"{rf_v:.2f}%", font=fnt(FONT_SANS_BD, 15), fill="#2B6CB0")
+        d.rounded_rectangle([gx + 85, base_y - h_lr, gx + 160, base_y], radius=6, fill="#A0AEC0")
+        d.text((gx + 90, base_y - h_lr - 26), f"{lr_v:.2f}%", font=fnt(FONT_SANS_BD, 15), fill="#4A5568")
+        d.text((gx + 34, base_y + 18), name, font=fnt(FONT_SANS_BD, 18), fill="#1A202C")
+        gx += 230
+
+    p = os.path.join(OUT_DIR, "gf_fig_4_8_benchmark.png")
+    im.save(p, quality=95)
+    return p
+
 if __name__ == "__main__":
-    for fn in [build_fig_1_1, build_fig_3_1_training, build_fig_3_2_inference, build_fig_3_3_reason_decomp]:
+    for fn in [build_fig_1_1, build_fig_2_1_gini, build_fig_3_1_training, build_fig_3_2_inference, build_fig_3_3_reason_decomp, build_fig_4_8_benchmark]:
         print("Created:", fn())
