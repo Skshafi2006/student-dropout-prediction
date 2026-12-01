@@ -75,8 +75,9 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
 
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-    os.makedirs(os.path.join(app.config['BASE_DIR'], 'data'), exist_ok=True)
-    os.makedirs(os.path.join(app.config['BASE_DIR'], 'models'), exist_ok=True)
+    if not os.environ.get('VERCEL'):
+        os.makedirs(os.path.join(app.config['BASE_DIR'], 'data'), exist_ok=True)
+        os.makedirs(os.path.join(app.config['BASE_DIR'], 'models'), exist_ok=True)
 
     db.init_app(app)
 

@@ -2,8 +2,9 @@ import os
 import joblib
 import pandas as pd
 import numpy as np
+from config import Config
 
-MODEL_PATH = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'models', 'dropout_models.pkl')
+MODEL_PATH = Config.MODEL_PATH
 
 class MLEngine:
     _instance = None
