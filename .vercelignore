@@ -1,8 +1,10 @@
 .venv/
 __pycache__/
-*.pdf
-*.docx
-*.html
+/*.pdf
+/*.docx
+/*.html
+!templates/
+!templates/*.html
 extracted_assets/
 data/uploads/
 static/images/screenshots/
